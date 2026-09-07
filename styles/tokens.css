@@ -1,0 +1,384 @@
+/**
+ * Enterprise-Level Design System CSS Variables
+ * Strict 8px baseline grid, intentional typography, elevation, and OKLCH color palettes.
+ */
+
+:root {
+  /* ========================================================================
+     1. 8px Baseline Grid Spacing Scale
+     ======================================================================== */
+  --space-0: 0rem;           /* 0px */
+  --space-0-5: 0.125rem;     /* 2px - hairline micro */
+  --space-1: 0.25rem;        /* 4px - 0.5 grid unit: micro tags & badges */
+  --space-1-5: 0.375rem;     /* 6px - compact tag padding */
+  --space-2: 0.5rem;         /* 8px - 1 GRID UNIT: base padding, icon gaps */
+  --space-2-5: 0.625rem;     /* 10px - compact input padding */
+  --space-3: 0.75rem;        /* 12px - 1.5 grid units: form control padding */
+  --space-4: 1rem;           /* 16px - 2 GRID UNITS: standard card margin/padding */
+  --space-5: 1.25rem;        /* 20px - 2.5 grid units: component stack */
+  --space-6: 1.5rem;         /* 24px - 3 GRID UNITS: card padding, medium gutters */
+  --space-7: 1.75rem;        /* 28px - 3.5 grid units */
+  --space-8: 2rem;           /* 32px - 4 GRID UNITS: layout gutters, dialog padding */
+  --space-9: 2.25rem;        /* 36px - 4.5 grid units */
+  --space-10: 2.5rem;        /* 40px - 5 GRID UNITS: component block separation */
+  --space-12: 3rem;          /* 48px - 6 GRID UNITS: section sub-blocks */
+  --space-14: 3.5rem;        /* 56px - 7 grid units */
+  --space-16: 4rem;          /* 64px - 8 GRID UNITS: compact section padding */
+  --space-20: 5rem;          /* 80px - 10 GRID UNITS: standard section padding */
+  --space-24: 6rem;          /* 96px - 12 GRID UNITS: large section padding */
+  --space-28: 7rem;          /* 112px - 14 grid units */
+  --space-32: 8rem;          /* 128px - 16 GRID UNITS: hero section vertical padding */
+  --space-40: 10rem;         /* 160px - 20 GRID UNITS: major layout separation */
+  --space-48: 12rem;         /* 192px - 24 GRID UNITS: monumental page breaks */
+  --space-56: 14rem;         /* 224px - 28 grid units */
+  --space-64: 16rem;         /* 256px - 32 GRID UNITS: maximum container spacing */
+
+  /* ========================================================================
+     2. Typography Scale
+     ======================================================================== */
+  --font-size-xs: 0.75rem;          /* 12px */
+  --line-height-xs: 1rem;           /* 16px */
+  --letter-spacing-xs: 0.01em;
+
+  --font-size-sm: 0.875rem;        /* 14px */
+  --line-height-sm: 1.25rem;        /* 20px */
+  --letter-spacing-sm: 0em;
+
+  --font-size-base: 1rem;           /* 16px */
+  --line-height-base: 1.5rem;       /* 24px */
+  --letter-spacing-base: -0.011em;
+
+  --font-size-lg: 1.125rem;         /* 18px */
+  --line-height-lg: 1.75rem;        /* 28px */
+  --letter-spacing-lg: -0.014em;
+
+  --font-size-xl: 1.25rem;          /* 20px */
+  --line-height-xl: 1.75rem;        /* 28px */
+  --letter-spacing-xl: -0.017em;
+
+  --font-size-2xl: 1.5rem;          /* 24px */
+  --line-height-2xl: 2rem;          /* 32px */
+  --letter-spacing-2xl: -0.021em;
+
+  --font-size-3xl: 1.875rem;        /* 30px */
+  --line-height-3xl: 2.25rem;       /* 36px */
+  --letter-spacing-3xl: -0.022em;
+
+  --font-size-4xl: 2.25rem;         /* 36px */
+  --line-height-4xl: 2.75rem;       /* 44px */
+  --letter-spacing-4xl: -0.024em;
+
+  --font-size-5xl: 3rem;            /* 48px */
+  --line-height-5xl: 3.25rem;       /* 52px */
+  --letter-spacing-5xl: -0.026em;
+
+  --font-size-6xl: 3.75rem;         /* 60px */
+  --line-height-6xl: 4rem;          /* 64px */
+  --letter-spacing-6xl: -0.028em;
+
+  --font-size-7xl: 4.5rem;          /* 72px */
+  --line-height-7xl: 4.75rem;       /* 76px */
+  --letter-spacing-7xl: -0.030em;
+
+  --font-size-8xl: 6rem;            /* 96px */
+  --line-height-8xl: 6.25rem;       /* 100px */
+  --letter-spacing-8xl: -0.032em;
+
+  --font-size-display: clamp(3.5rem, 8vw, 7.5rem);
+  --line-height-display: 1.02;
+  --letter-spacing-display: -0.035em;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ========================================================================
+     3. Border Radius Scale
+     ======================================================================== */
+  --radius-none: 0px;
+  --radius-xs: 0.125rem;     /* 2px */
+  --radius-sm: 0.25rem;      /* 4px */
+  --radius-md: 0.5rem;       /* 8px */
+  --radius-lg: 0.75rem;      /* 12px */
+  --radius-xl: 1rem;         /* 16px */
+  --radius-2xl: 1.5rem;      /* 24px */
+  --radius-3xl: 2rem;        /* 32px */
+  --radius-full: 9999px;
+
+  /* ========================================================================
+     4. Shadow & Elevation Scale (Light Mode Base)
+     ======================================================================== */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --elevation-2: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --elevation-3: 0 10px 15px -3px rgb(0 0 0 / 0.10), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  --elevation-4: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --elevation-5: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --elevation-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.06);
+
+  /* Ambient Glows */
+  --glow-brand-sm: 0 0 16px -2px var(--color-brand-glow);
+  --glow-brand-md: 0 0 32px -4px var(--color-brand-glow);
+  --glow-brand-lg: 0 0 64px -8px var(--color-brand-glow);
+
+  /* ========================================================================
+     5. Animation Durations & Easings
+     ======================================================================== */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 500ms;
+  --duration-deliberate: 800ms;
+  --duration-gentle: 1200ms;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ========================================================================
+     6. Z-Index Systematic Layer Hierarchy
+     ======================================================================== */
+  --z-behind: -1;
+  --z-base: 0;
+  --z-surface: 1;
+  --z-content: 10;
+  --z-dock: 50;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-dropdown: 300;
+  --z-drawer: 400;
+  --z-modal-backdrop: 500;
+  --z-modal: 600;
+  --z-popover: 700;
+  --z-tooltip: 800;
+  --z-toast: 900;
+  --z-cursor: 9999;
+
+  /* ========================================================================
+     7. Opacity Scale
+     ======================================================================== */
+  --opacity-0: 0;
+  --opacity-disabled: 0.38;
+  --opacity-muted: 0.50;
+  --opacity-subtle: 0.70;
+  --opacity-active: 0.85;
+  --opacity-solid: 1.0;
+
+  /* ========================================================================
+     8. Container Ergonomic Constraints
+     ======================================================================== */
+  --container-xs: 30rem;     /* 480px */
+  --container-sm: 40rem;     /* 640px */
+  --container-md: 48rem;     /* 768px */
+  --container-lg: 64rem;     /* 1024px */
+  --container-xl: 80rem;     /* 1280px */
+  --container-2xl: 90rem;    /* 1440px */
+  --container-full: 100%;
+  --container-prose: 65ch;
+
+  /* ========================================================================
+     9. Breakpoint Tokens (for reference and CSS @media checks)
+     ======================================================================== */
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-3xl: 1920px;
+
+  /* ========================================================================
+     10. Light Mode Semantic Color Tokens (OKLCH)
+     ======================================================================== */
+  --bg-canvas: oklch(0.99 0.002 95);
+  --surface-1: oklch(1 0 0);
+  --surface-2: oklch(0.97 0.005 260);
+  --surface-3: oklch(0.94 0.008 260);
+  --surface-overlay: rgba(255, 255, 255, 0.82);
+
+  --text-primary: oklch(0.12 0.01 260);
+  --text-secondary: oklch(0.38 0.015 260);
+  --text-tertiary: oklch(0.55 0.012 260);
+  --text-muted: oklch(0.70 0.010 260);
+  --text-inverse: oklch(0.98 0.002 260);
+
+  --border-subtle: oklch(0.12 0.01 260 / 0.06);
+  --border-default: oklch(0.12 0.01 260 / 0.12);
+  --border-strong: oklch(0.12 0.01 260 / 0.22);
+  --border-interactive: oklch(0.62 0.22 265 / 0.50);
+
+  --color-brand-primary: oklch(0.62 0.22 265);
+  --color-brand-primary-light: oklch(0.70 0.20 265);
+  --color-brand-primary-dark: oklch(0.48 0.24 265);
+  --color-brand-secondary: oklch(0.68 0.16 195);
+  --color-brand-accent: oklch(0.72 0.18 150);
+  --color-brand-glow: oklch(0.62 0.22 265 / 0.16);
+
+  --color-success: oklch(0.65 0.18 145);
+  --color-warning: oklch(0.75 0.16 75);
+  --color-error: oklch(0.60 0.22 25);
+  --color-info: oklch(0.65 0.16 230);
+
+  /* Glassmorphism primitives */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-specular: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   Dark Mode Semantic Color & Elevation Hierarchy
+   ========================================================================== */
+.dark {
+  --bg-canvas: oklch(0.09 0.008 260);
+  --surface-1: oklch(0.13 0.010 260);
+  --surface-2: oklch(0.17 0.012 260);
+  --surface-3: oklch(0.22 0.015 260);
+  --surface-overlay: rgba(14, 14, 18, 0.82);
+
+  --text-primary: oklch(0.98 0.005 260);
+  --text-secondary: oklch(0.78 0.012 260);
+  --text-tertiary: oklch(0.60 0.012 260);
+  --text-muted: oklch(0.42 0.010 260);
+  --text-inverse: oklch(0.10 0.010 260);
+
+  --border-subtle: oklch(1 0 0 / 0.06);
+  --border-default: oklch(1 0 0 / 0.12);
+  --border-strong: oklch(1 0 0 / 0.22);
+  --border-interactive: oklch(0.62 0.22 265 / 0.70);
+
+  --color-brand-glow: oklch(0.62 0.22 265 / 0.25);
+
+  /* Dark mode elevated occlusions */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.40);
+  --elevation-2: 0 4px 8px -1px rgb(0 0 0 / 0.50), 0 2px 4px -2px rgb(0 0 0 / 0.40);
+  --elevation-3: 0 12px 20px -3px rgb(0 0 0 / 0.60), 0 4px 8px -4px rgb(0 0 0 / 0.45);
+  --elevation-4: 0 20px 30px -5px rgb(0 0 0 / 0.70), 0 8px 12px -6px rgb(0 0 0 / 0.50);
+  --elevation-5: 0 30px 60px -12px rgb(0 0 0 / 0.85);
+  --elevation-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.50);
+
+  /* Glassmorphism dark primitives */
+  --glass-bg: rgba(18, 18, 24, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-specular: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   Lenis Smooth Scrolling Mandatory Rules
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Ambient Living Background Keyframes & Rules
+   Ultra-slow GPU compositor animations (translate3d)
+   ========================================================================== */
+
+@keyframes ambient-drift-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(50px, 40px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-35px, 60px, 0) scale(0.95);
+  }
+}
+
+@keyframes ambient-drift-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-55px, -45px, 0) scale(1.05);
+  }
+  75% {
+    transform: translate3d(-20px, 45px, 0) scale(0.97);
+  }
+}
+
+@keyframes ambient-drift-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(45px, -35px, 0) scale(1.04);
+  }
+}
+
+@keyframes grain-jitter {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-1.5%, 1%, 0);
+  }
+  30% {
+    transform: translate3d(1.5%, -1.5%, 0);
+  }
+  45% {
+    transform: translate3d(-1%, -1%, 0);
+  }
+  60% {
+    transform: translate3d(1%, 1.5%, 0);
+  }
+  75% {
+    transform: translate3d(-1.5%, 0.5%, 0);
+  }
+  90% {
+    transform: translate3d(0.5%, -1%, 0);
+  }
+}
+
+.animate-ambient-1 {
+  animation: ambient-drift-1 48s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-2 {
+  animation: ambient-drift-2 56s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ambient-3 {
+  animation: ambient-drift-3 64s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-grain {
+  animation: grain-jitter 1.2s steps(1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-1,
+  .animate-ambient-2,
+  .animate-ambient-3,
+  .animate-grain {
+    animation: none !important;
+  }
+}
+

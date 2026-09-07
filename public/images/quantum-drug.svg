@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" fill="none">
+  <defs>
+    <radialGradient id="qBgGlow" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#110d24" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#070512" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#020106" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="qCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181330" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#0c0a1a" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="purpleGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="qBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#qBgGlow)"/>
+  <circle cx="1150" cy="350" r="350" fill="#7c3aed" opacity="0.12" filter="url(#qBlur)"/>
+  <circle cx="450" cy="650" r="300" fill="#06b6d4" opacity="0.08" filter="url(#qBlur)"/>
+
+  <!-- Shell Frame -->
+  <rect x="60" y="50" width="1480" height="900" rx="16" fill="#070611" stroke="#251f47" stroke-width="1.5"/>
+
+  <!-- Top App Bar -->
+  <rect x="60" y="50" width="1480" height="70" rx="16" fill="#0d0a21" stroke="#251f47" stroke-width="1"/>
+  <circle cx="95" cy="85" r="6" fill="#ef4444"/>
+  <circle cx="115" cy="85" r="6" fill="#f59e0b"/>
+  <circle cx="135" cy="85" r="6" fill="#10b981"/>
+  
+  <text x="175" y="91" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="0.5">QUANTOVIA</text>
+  <rect x="295" y="73" width="220" height="24" rx="12" fill="#8b5cf6" fill-opacity="0.18" stroke="#8b5cf6" stroke-opacity="0.3"/>
+  <text x="307" y="89" fill="#c4b5fd" font-family="monospace" font-size="11" font-weight="600">QAOA / QUBO DRUG PIPELINE</text>
+
+  <rect x="1150" y="70" width="230" height="30" rx="6" fill="#191336" stroke="#372b64"/>
+  <text x="1165" y="90" fill="#a78bfa" font-family="monospace" font-size="12">TARGET: EGFR (ChEMBL)</text>
+
+  <!-- Left Sidebar: Pipeline Stages -->
+  <rect x="60" y="120" width="270" height="830" fill="#090716" stroke="#251f47" stroke-width="1"/>
+  
+  <g font-family="monospace" font-size="12" font-weight="500">
+    <text x="85" y="160" fill="#6d5ba5" letter-spacing="1">PIPELINE EXECUTION</text>
+
+    <!-- Step 1 -->
+    <rect x="80" y="180" width="230" height="50" rx="8" fill="#171233" stroke="#362963"/>
+    <circle cx="102" cy="205" r="5" fill="#10b981"/>
+    <text x="120" y="202" fill="#ffffff" font-weight="700">01 ChEMBL Extraction</text>
+    <text x="120" y="218" fill="#8b5cf6" font-size="10">Target IC50 &lt; 100nM</text>
+
+    <!-- Step 2 -->
+    <rect x="80" y="240" width="230" height="50" rx="8" fill="#171233" stroke="#362963"/>
+    <circle cx="102" cy="265" r="5" fill="#10b981"/>
+    <text x="120" y="262" fill="#ffffff" font-weight="700">02 BRICS Deconstruct</text>
+    <text x="120" y="278" fill="#8b5cf6" font-size="10">Fragment Synthesis</text>
+
+    <!-- Step 3 -->
+    <rect x="80" y="300" width="230" height="50" rx="8" fill="#171233" stroke="#362963"/>
+    <circle cx="102" cy="325" r="5" fill="#10b981"/>
+    <text x="120" y="322" fill="#ffffff" font-weight="700">03 ADMET &amp; PAINS Filter</text>
+    <text x="120" y="338" fill="#8b5cf6" font-size="10">Lipinski &amp; ESOL LogS</text>
+
+    <!-- Step 4 -->
+    <rect x="80" y="360" width="230" height="50" rx="8" fill="#171233" stroke="#362963"/>
+    <circle cx="102" cy="385" r="5" fill="#10b981"/>
+    <text x="120" y="382" fill="#ffffff" font-weight="700">04 AutoDock Vina</text>
+    <text x="120" y="398" fill="#8b5cf6" font-size="10">Binding Affinity Scoring</text>
+
+    <!-- Step 5 Active -->
+    <rect x="80" y="420" width="230" height="55" rx="8" fill="#7c3aed" fill-opacity="0.2" stroke="#a78bfa"/>
+    <circle cx="102" cy="448" r="5" fill="#00f0ff"/>
+    <text x="120" y="443" fill="#ffffff" font-weight="700">05 QUBO Formulation</text>
+    <text x="120" y="460" fill="#00f0ff" font-size="10">Qiskit QAOA Hamiltonian</text>
+  </g>
+
+  <!-- Main Canvas Section -->
+  <g transform="translate(360, 145)">
+    <!-- Mathematical QUBO Header -->
+    <text x="0" y="25" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Combinatorial Lead Optimization</text>
+    <text x="0" y="52" fill="#a78bfa" font-family="monospace" font-size="13">E(x) = -α Σ Q_i x_i + β Σ S_ij x_i x_j + γ (Σ x_i - k)²</text>
+
+    <!-- Visual 1: Molecular Graph Center Screen -->
+    <rect x="0" y="80" width="670" height="420" rx="12" fill="url(#qCardGrad)" stroke="#322659" stroke-width="1.2"/>
+    <text x="24" y="112" fill="#ffffff" font-family="system-ui" font-size="16" font-weight="600">Candidate Molecule &amp; Binding Affinity Graph</text>
+    <text x="24" y="132" fill="#8b5cf6" font-family="monospace" font-size="11">SMILES: CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5</text>
+
+    <!-- Graph Nodes & Chemical Bonds in 2D Space -->
+    <g stroke="#8b5cf6" stroke-width="2.5" opacity="0.6">
+      <line x1="200" y1="280" x2="260" y2="230"/>
+      <line x1="260" y1="230" x2="340" y2="250"/>
+      <line x1="340" y1="250" x2="380" y2="330"/>
+      <line x1="380" y1="330" x2="320" y2="380"/>
+      <line x1="320" y1="380" x2="240" y2="360"/>
+      <line x1="240" y1="360" x2="200" y2="280"/>
+      <!-- Side chains -->
+      <line x1="340" y1="250" x2="420" y2="210"/>
+      <line x1="420" y1="210" x2="480" y2="240"/>
+      <line x1="480" y1="240" x2="560" y2="200"/>
+      <line x1="560" y1="200" x2="600" y2="270"/>
+    </g>
+    <!-- Graph Atoms -->
+    <g>
+      <circle cx="200" cy="280" r="14" fill="#1e153b" stroke="#a78bfa" stroke-width="2"/>
+      <text x="195" y="285" fill="#ffffff" font-family="monospace" font-size="12">N</text>
+
+      <circle cx="260" cy="230" r="14" fill="#1e153b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="255" y="235" fill="#ffffff" font-family="monospace" font-size="12">C</text>
+
+      <circle cx="340" cy="250" r="14" fill="#1e153b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="335" y="255" fill="#ffffff" font-family="monospace" font-size="12">C</text>
+
+      <circle cx="380" cy="330" r="14" fill="#1e153b" stroke="#a78bfa" stroke-width="2"/>
+      <text x="375" y="335" fill="#ffffff" font-family="monospace" font-size="12">N</text>
+
+      <circle cx="420" cy="210" r="14" fill="#1e153b" stroke="#ef4444" stroke-width="2"/>
+      <text x="415" y="215" fill="#ffffff" font-family="monospace" font-size="12">O</text>
+
+      <circle cx="480" cy="240" r="14" fill="#1e153b" stroke="#06b6d4" stroke-width="2"/>
+      <text x="475" y="245" fill="#ffffff" font-family="monospace" font-size="12">C</text>
+
+      <circle cx="560" cy="200" r="14" fill="#1e153b" stroke="#10b981" stroke-width="2"/>
+      <text x="555" y="205" fill="#ffffff" font-family="monospace" font-size="12">F</text>
+    </g>
+
+    <!-- Floating Metric Callout on Molecular Graph -->
+    <rect x="420" y="340" width="220" height="120" rx="8" fill="#0d0a21" stroke="#362963" stroke-width="1.2"/>
+    <text x="440" y="368" fill="#8b5cf6" font-family="monospace" font-size="11">DOCKING SCORE (VINA)</text>
+    <text x="440" y="400" fill="#00f0ff" font-family="monospace" font-size="28" font-weight="700">-8.4 kcal/mol</text>
+    <text x="440" y="425" fill="#94a3b8" font-family="system-ui" font-size="11">QED: 0.76 • ESOL: -3.81 (Soluble)</text>
+    <text x="440" y="445" fill="#10b981" font-family="monospace" font-size="10">PAINS: 0 Filter Violations</text>
+
+    <!-- Visual 2: QUBO Interaction Matrix & Quantum Circuit Area -->
+    <rect x="690" y="80" width="480" height="420" rx="12" fill="url(#qCardGrad)" stroke="#322659" stroke-width="1.2"/>
+    <text x="715" y="112" fill="#ffffff" font-family="system-ui" font-size="16" font-weight="600">Qiskit QAOA Circuit &amp; QUBO Matrix</text>
+    <text x="715" y="132" fill="#8b5cf6" font-family="monospace" font-size="11">State preparation |ψ(γ, β)⟩ with Depth p=2</text>
+
+    <!-- Synthetic Quantum Circuit Lines -->
+    <g transform="translate(715, 160)" stroke="#6d5ba5" stroke-width="1.5">
+      <!-- Qubit 0 -->
+      <line x1="0" y1="20" x2="430" y2="20"/>
+      <text x="-25" y="24" fill="#a78bfa" font-family="monospace" font-size="11">q_0</text>
+      <rect x="30" y="7" width="30" height="26" rx="4" fill="#2e1065" stroke="#a78bfa"/>
+      <text x="38" y="24" fill="#ffffff" font-family="monospace" font-size="11">H</text>
+      <rect x="100" y="7" width="50" height="26" rx="4" fill="#1e153b" stroke="#00f0ff"/>
+      <text x="108" y="24" fill="#00f0ff" font-family="monospace" font-size="10">R_z(γ)</text>
+      <rect x="220" y="7" width="50" height="26" rx="4" fill="#1e153b" stroke="#f43f5e"/>
+      <text x="228" y="24" fill="#f43f5e" font-family="monospace" font-size="10">R_x(β)</text>
+
+      <!-- Qubit 1 -->
+      <line x1="0" y1="70" x2="430" y2="70"/>
+      <text x="-25" y="74" fill="#a78bfa" font-family="monospace" font-size="11">q_1</text>
+      <rect x="30" y="57" width="30" height="26" rx="4" fill="#2e1065" stroke="#a78bfa"/>
+      <text x="38" y="74" fill="#ffffff" font-family="monospace" font-size="11">H</text>
+      <rect x="100" y="57" width="50" height="26" rx="4" fill="#1e153b" stroke="#00f0ff"/>
+      <text x="108" y="74" fill="#00f0ff" font-family="monospace" font-size="10">R_z(γ)</text>
+      <rect x="220" y="57" width="50" height="26" rx="4" fill="#1e153b" stroke="#f43f5e"/>
+      <text x="228" y="74" fill="#f43f5e" font-family="monospace" font-size="10">R_x(β)</text>
+
+      <!-- Entanglement ZZ CNOT -->
+      <line x1="180" y1="20" x2="180" y2="70" stroke="#00f0ff" stroke-width="2"/>
+      <circle cx="180" cy="20" r="4" fill="#00f0ff"/>
+      <circle cx="180" cy="70" r="8" fill="none" stroke="#00f0ff" stroke-width="2"/>
+      <line x1="180" y1="62" x2="180" y2="78" stroke="#00f0ff" stroke-width="2"/>
+      <line x1="172" y1="70" x2="188" y2="70" stroke="#00f0ff" stroke-width="2"/>
+    </g>
+
+    <!-- Probability Histogram -->
+    <g transform="translate(715, 290)">
+      <text x="0" y="0" fill="#a78bfa" font-family="monospace" font-size="11">MEASURED EIGENSTATE SAMPLING (1024 SHOTS)</text>
+      <rect x="0" y="15" width="430" height="150" rx="6" fill="#090616" stroke="#251b47"/>
+      <!-- Bars -->
+      <rect x="30" y="100" width="35" height="50" fill="#4c1d95"/>
+      <text x="35" y="160" fill="#6d5ba5" font-family="monospace" font-size="9">|0001⟩</text>
+
+      <rect x="95" y="115" width="35" height="35" fill="#4c1d95"/>
+      <text x="100" y="160" fill="#6d5ba5" font-family="monospace" font-size="9">|0010⟩</text>
+
+      <rect x="160" y="40" width="35" height="110" fill="#7c3aed"/>
+      <text x="165" y="160" fill="#c4b5fd" font-family="monospace" font-size="9">|0101⟩</text>
+
+      <rect x="225" y="25" width="35" height="125" fill="#00f0ff"/>
+      <text x="230" y="160" fill="#00f0ff" font-family="monospace" font-size="9" font-weight="700">|1010⟩*</text>
+
+      <rect x="290" y="90" width="35" height="60" fill="#4c1d95"/>
+      <text x="295" y="160" fill="#6d5ba5" font-family="monospace" font-size="9">|1100⟩</text>
+
+      <rect x="355" y="120" width="35" height="30" fill="#4c1d95"/>
+      <text x="360" y="160" fill="#6d5ba5" font-family="monospace" font-size="9">|1110⟩</text>
+    </g>
+
+    <!-- Bottom KPI Strip -->
+    <g transform="translate(0, 520)">
+      <rect x="0" y="0" width="1170" height="75" rx="10" fill="#120e29" stroke="#2e2154"/>
+      <text x="30" y="32" fill="#a78bfa" font-family="monospace" font-size="11">DIVERSE SELECTION k=4</text>
+      <text x="30" y="55" fill="#ffffff" font-family="system-ui" font-size="14" font-weight="600">Mean Tanimoto: 0.28 (High Diversity)</text>
+
+      <text x="350" y="32" fill="#a78bfa" font-family="monospace" font-size="11">OPTIMIZER CONVERGENCE</text>
+      <text x="350" y="55" fill="#10b981" font-family="system-ui" font-size="14" font-weight="600">COBYLA reached ΔE &lt; 10⁻⁴ in 48 iterations</text>
+
+      <text x="750" y="32" fill="#a78bfa" font-family="monospace" font-size="11">QISKIT RUNTIME BACKEND</text>
+      <text x="750" y="55" fill="#00f0ff" font-family="system-ui" font-size="14" font-weight="600">AerSimulator (Statevector &amp; Sampler)</text>
+    </g>
+  </g>
+</svg>
